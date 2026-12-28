@@ -12,6 +12,12 @@ Fig 1. Emotion-aware story generation with EmoStory, which introduces emotions (
 </p>
 
 
+## Evaluation Dataset
+
+The complete EmoStory evaluation dataset contains 600 story scripts in JSON format, with 75 stories for each of eight emotions. Each emotion covers 25 subjects with three stories per subject.
+
+[Download the evaluation dataset (ZIP)](https://github.com/Chanshang/EmoStory/raw/refs/heads/main/dataset/2025_12_17_04_35_07_Agent_true_25items.zip). After extracting the archive, each story is stored as `<emotion>/<subject>/<scenario>/Story_Script.json` within the extracted folder.
+
 ## Quick Start
 
 ### Requirements
