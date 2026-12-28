@@ -86,6 +86,40 @@ Fig 3. Comparisons with state-of-the-art methods. EmoStory is superior in both e
 Fig 4. EmoStory (red) outperforms all compared methods (blue) and ablations (green) across three evaluation metrics.
 </p>
 
+## Emotion Evaluation (EmoAcc)
+
+EmoAcc extracts projected image features with CLIP ViT-L/14, feeds them into a trained linear classifier, and applies softmax. The class order is `amusement`, `awe`, `contentment`, `excitement`, `anger`, `disgust`, `fear`, and `sadness`. The [evaluation script](evaluation/emoacc/emo_acc.py) loads the bundled [classifier weights](evaluation/emoacc/model_6.pth).
+
+The story score is the mean probability assigned to the story's target emotion across its generated frames. For example, for a story targeting awe, read `mean_probabilities["awe"]` from the JSON output. The score ranges from 0 to 1 and reflects the classifier's estimate for the target class.
+
+### Set up the evaluator
+
+Use the Quick Start environment or install the evaluation dependencies in a Python 3.10+ environment.
+
+```bash
+python -m pip install "torch==2.6.0" "transformers==4.55.0" Pillow
+```
+
+Download the [CLIP ViT-L/14 backbone](https://huggingface.co/openai/clip-vit-large-patch14) from the repository root.
+
+```bash
+hf download openai/clip-vit-large-patch14 \
+  config.json merges.txt model.safetensors preprocessor_config.json \
+  special_tokens_map.json tokenizer.json tokenizer_config.json vocab.json \
+  --local-dir models/clip-vit-large-patch14
+```
+
+### Score generated frames
+
+```bash
+python evaluation/emoacc/emo_acc.py \
+  --image path/to/frame_01.png \
+  --image path/to/frame_02.png \
+  --device auto
+```
+
+Repeat `--image` for each generated frame in the story. The output contains per-frame distributions under `images` and their unweighted mean under `mean_probabilities`. Use `--clip-model` for an existing local CLIP directory, `--checkpoint` for a different classifier checkpoint, or `--device cpu` to run without a GPU.
+
 ## Citation
 If you find this work useful, please kindly cite our paper:
 ```
